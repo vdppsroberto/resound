@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= titulo %> · Panel RESOUND</title>
+<link rel="stylesheet" href="/publico/panel.css">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="barra">
+  <div class="dentro">
+    <a href="/panel" class="marca">RESOUND</a>
+    <nav>
+      <a href="/panel" class="<%= activo === 'panel' ? 'activo' : '' %>">Inicio</a>
+      <% if (usuario.permisos.includes('ver_cotizaciones')) { %>
+        <a href="/panel/cotizaciones" class="<%= activo === 'cotizaciones' ? 'activo' : '' %>">Cotizaciones</a>
+      <% } %>
+      <% if (usuario.permisos.includes('editar_catalogo')) { %>
+        <a href="/panel/catalogo" class="<%= activo === 'catalogo' ? 'activo' : '' %>">Catálogo</a>
+      <% } %>
+      <% if (usuario.permisos.includes('gestionar_usuarios')) { %>
+        <a href="/panel/usuarios" class="<%= activo === 'usuarios' ? 'activo' : '' %>">Usuarios</a>
+      <% } %>
+      <% if (usuario.permisos.includes('ver_reportes')) { %>
+        <a href="/panel/reportes" class="<%= activo === 'reportes' ? 'activo' : '' %>">Reportes</a>
+      <% } %>
+    </nav>
+    <div class="yo">
+      <div>
+        <strong><%= usuario.nombre %></strong>
+        <span> · <%= usuario.roles.join(', ') %></span>
+      </div>
+      <form method="post" action="/salir">
+        <button class="btn btn-borde btn-chico" type="submit">Cerrar sesión</button>
+      </form>
+    </div>
+  </div>
+</div>
+<div class="hoja">

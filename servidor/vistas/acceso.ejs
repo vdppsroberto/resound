@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acceso · Panel RESOUND</title>
+<link rel="stylesheet" href="/publico/panel.css">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="centro">
+  <div class="caja">
+    <div class="marca">RESOUND</div>
+    <p class="sub">Panel de administración</p>
+
+    <% if (error) { %>
+      <div class="aviso <%= error.includes('correctamente') || error.includes('creada') ? 'aviso-ok' : 'aviso-mal' %>"><%= error %></div>
+    <% } %>
+
+    <form method="post" action="/acceso">
+      <div class="campo">
+        <label for="correo">Correo</label>
+        <input id="correo" name="correo" type="email" value="<%= correo %>" autocomplete="username">
+      </div>
+      <div class="campo">
+        <label for="contrasena">Contraseña</label>
+        <input id="contrasena" name="contrasena" type="password" autocomplete="current-password">
+      </div>
+      <button class="btn btn-blanco" type="submit">Entrar</button>
+    </form>
+
+    <p class="pie-caja">¿No tienes cuenta? <a href="/registro">Regístrate</a></p>
+
+    <div class="prueba">
+      Cuentas de prueba, todas con la contraseña Resound2026<br>
+      admin@resound.mx es Administrador<br>
+      editor@resound.mx es Editor<br>
+      cliente@resound.mx es Usuario<br>
+      baja@resound.mx está deshabilitada
+    </div>
+  </div>
+</div>
+</body>
+</html>

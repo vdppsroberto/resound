@@ -718,6 +718,17 @@ h1, h2, h3 {
 .pie-contacto a, .pie-contacto span { font-size: 15px; color: var(--plata); }
 .pie-contacto a:hover { color: var(--blanco); }
 
+/* Mapa de ubicación incrustado; el filtro lo pone en tonos oscuros
+   para que no desentone con el resto del sitio */
+.pie-mapa iframe {
+  width: 300px;
+  height: 150px;
+  border: 1px solid var(--linea);
+  border-radius: 4px;
+  margin-top: 6px;
+  filter: grayscale(1) invert(0.92) contrast(0.88);
+}
+
 .pie-abajo {
   display: flex;
   justify-content: space-between;

@@ -1,0 +1,55 @@
+<%- include('barra', { titulo: 'Usuarios', activo: 'usuarios' }) %>
+
+  <h1>Usuarios</h1>
+  <p class="intro">
+    Este módulo solo lo abre el Administrador. Aquí las cuentas se habilitan y se
+    deshabilitan, nunca se borran, para no perder el historial de quién atendió
+    cada cotización.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Nombre</th><th>Correo</th><th>Rol</th><th>Estado</th>
+        <th>Último acceso</th><th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% lista.forEach(function(u) { %>
+        <tr>
+          <td><%= u.nombre %></td>
+          <td style="color:var(--gris2)"><%= u.correo %></td>
+          <td><span class="pastilla pastilla-rol"><%= u.roles || 'sin rol' %></span></td>
+          <td>
+            <% if (u.habilitado) { %>
+              <span class="pastilla pastilla-si">Habilitado</span>
+            <% } else { %>
+              <span class="pastilla pastilla-no">Deshabilitado</span>
+            <% } %>
+          </td>
+          <td style="color:var(--gris)"><%= u.ultimo_acceso || 'nunca' %></td>
+          <td>
+            <% if (u.id !== usuario.id) { %>
+              <form method="post" action="/panel/usuarios/<%= u.id %>/estado">
+                <button class="btn btn-borde btn-chico" type="submit">
+                  <%= u.habilitado ? 'Deshabilitar' : 'Habilitar' %>
+                </button>
+              </form>
+            <% } else { %>
+              <span style="color:var(--gris); font-size:12px;">eres tú</span>
+            <% } %>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+
+  <div class="nota">
+    Las contraseñas no aparecen en esta pantalla ni en ninguna otra. En la base de
+    datos tampoco están guardadas: lo que se guarda es el hash que devuelve bcrypt,
+    y de un hash no se puede regresar a la contraseña original.
+  </div>
+
+</div>
+</body>
+</html>

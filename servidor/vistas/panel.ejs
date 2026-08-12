@@ -1,0 +1,53 @@
+<%- include('barra', { titulo: 'Inicio', activo: 'panel' }) %>
+
+  <h1>Hola, <%= usuario.nombre.split(' ')[0] %></h1>
+  <p class="intro">
+    Entraste con el rol <%= usuario.roles.join(' y ') %>. Arriba solo aparecen
+    los módulos a los que tienes acceso, y si intentas entrar a otro escribiendo
+    la dirección, el servidor te lo va a negar.
+  </p>
+
+  <div class="tarjetas">
+    <div class="tarjeta">
+      <div class="num"><%= usuario.roles.length %></div>
+      <span class="etiqueta">Rol asignado</span>
+    </div>
+    <div class="tarjeta">
+      <div class="num"><%= usuario.permisos.length %></div>
+      <span class="etiqueta">Permisos activos</span>
+    </div>
+    <div class="tarjeta">
+      <div class="num">#<%= usuario.id %></div>
+      <span class="etiqueta">Identificador</span>
+    </div>
+  </div>
+
+  <h2 style="font-size:20px; margin-bottom:14px;">Tus permisos</h2>
+  <p style="color:var(--gris2); margin-bottom:18px; font-size:14px;">
+    Estos permisos no están escritos en el código. Salen de cruzar las tablas
+    usuario_rol y rol_permiso cada vez que inicias sesión.
+  </p>
+  <p style="margin-bottom:36px;">
+    <% usuario.permisos.forEach(function(p) { %>
+      <code><%= p %></code>&nbsp;
+    <% }) %>
+  </p>
+
+  <h2 style="font-size:20px; margin-bottom:14px;">Cómo están repartidos los permisos</h2>
+  <table>
+    <thead>
+      <tr><th>Rol</th><th>Permisos que tiene</th></tr>
+    </thead>
+    <tbody>
+      <% permisosPorRol.forEach(function(r) { %>
+        <tr>
+          <td><span class="pastilla pastilla-rol"><%= r.rol %></span></td>
+          <td style="color:var(--gris2)"><%= r.permisos %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+
+</div>
+</body>
+</html>

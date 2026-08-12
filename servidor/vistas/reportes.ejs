@@ -1,0 +1,26 @@
+<%- include('barra', { titulo: 'Reportes', activo: 'reportes' }) %>
+
+  <h1>Reportes</h1>
+  <p class="intro">
+    Este módulo pide el permiso ver_reportes, que solo tiene el Administrador.
+    Ni el Editor ni el Usuario ven esta opción en el menú.
+  </p>
+
+  <div class="tarjetas">
+    <div class="tarjeta">
+      <div class="num"><%= cantidad %></div>
+      <span class="etiqueta">Cotizaciones recibidas</span>
+    </div>
+    <div class="tarjeta">
+      <div class="num">$<%= total.toLocaleString('es-MX') %></div>
+      <span class="etiqueta">Monto acumulado</span>
+    </div>
+    <div class="tarjeta">
+      <div class="num">$<%= Math.round(total / (cantidad || 1)).toLocaleString('es-MX') %></div>
+      <span class="etiqueta">Promedio por evento</span>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

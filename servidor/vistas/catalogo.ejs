@@ -1,0 +1,30 @@
+<%- include('barra', { titulo: 'Catálogo', activo: 'catalogo' }) %>
+
+  <h1>Catálogo</h1>
+  <p class="intro">
+    Este módulo pide el permiso editar_catalogo. Lo tienen el Administrador y el
+    Editor. Un usuario con rol Usuario no ve esta opción en el menú, y si escribe
+    la dirección a mano el servidor le responde con un 403.
+  </p>
+
+  <div class="nota">
+    Aquí iría el formulario para dar de alta y modificar el equipo del catálogo.
+    Para esta práctica lo importante es que la puerta esté bien cerrada, no lo
+    que hay detrás.
+  </div>
+
+  <table>
+    <thead><tr><th>Equipo</th><th>Categoría</th><th>Estado</th></tr></thead>
+    <tbody>
+      <tr><td>Yamaha DBR15</td><td>Audio</td><td><span class="pastilla pastilla-si">Publicado</span></td></tr>
+      <tr><td>Yamaha DXS18 mkII</td><td>Audio</td><td><span class="pastilla pastilla-si">Publicado</span></td></tr>
+      <tr><td>Pantallas QLED 4K</td><td>Video</td><td><span class="pastilla pastilla-si">Publicado</span></td></tr>
+      <tr><td>Centurion 300 Plus</td><td>Iluminación</td><td><span class="pastilla pastilla-si">Publicado</span></td></tr>
+      <tr><td>Chispas frías</td><td>Efectos</td><td><span class="pastilla pastilla-si">Publicado</span></td></tr>
+      <tr><td>Máquinas de humo</td><td>Efectos</td><td><span class="pastilla pastilla-si">Publicado</span></td></tr>
+    </tbody>
+  </table>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "resound-panel",
+  "private": true,
+  "type": "commonjs",
+  "description": "Panel de administración de RESOUND. Autenticación con roles y permisos."
+}

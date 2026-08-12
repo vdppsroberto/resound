@@ -1,0 +1,35 @@
+<%- include('barra', { titulo: 'Cotizaciones', activo: 'cotizaciones' }) %>
+
+  <h1>Cotizaciones</h1>
+  <p class="intro">
+    <% if (puedeVerTodas) { %>
+      Estás viendo todas las cotizaciones porque tu rol lo permite.
+    <% } else { %>
+      Estás viendo solo las cotizaciones que te corresponden. El servidor filtra
+      por tu identificador, no por lo que se pida desde la página.
+    <% } %>
+  </p>
+
+  <table>
+    <thead>
+      <tr><th>Cliente</th><th>Evento</th><th>Fecha</th><th>Paquete</th><th>Total</th></tr>
+    </thead>
+    <tbody>
+      <% if (lista.length === 0) { %>
+        <tr><td colspan="5" style="color:var(--gris)">Todavía no hay cotizaciones.</td></tr>
+      <% } %>
+      <% lista.forEach(function(c) { %>
+        <tr>
+          <td><%= c.cliente %></td>
+          <td><%= c.evento %></td>
+          <td><%= c.fecha %></td>
+          <td><%= c.paquete %></td>
+          <td>$<%= c.total.toLocaleString('es-MX') %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+
+</div>
+</body>
+</html>

@@ -24,6 +24,14 @@ function PiePagina() {
               <span className="etiqueta">Redes</span>
               <a href="https://instagram.com" target="_blank" rel="noreferrer">Instagram</a>
             </div>
+            <div className="pie-mapa">
+              <span className="etiqueta">Ubicación</span>
+              <iframe
+                title="Mapa de ubicación de RESOUND en Querétaro"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=-100.4600%2C20.5300%2C-100.3200%2C20.6500&layer=mapnik&marker=20.5888%2C-100.3899"
+                loading="lazy"
+              ></iframe>
+            </div>
           </div>
         </div>
 
