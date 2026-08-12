@@ -1,0 +1,20 @@
+:root {
+  /* Paleta RESOUND */
+  --negro: #000000;
+  --negro-suave: #0b0b0b;
+  --carbon: #141414;
+  --carbon-claro: #1e1e1e;
+  --gris: #7a7a7a;
+  --gris-claro: #a8a8a8;
+  --plata: #c8c8c8;
+  --blanco: #ffffff;
+  --linea: rgba(255, 255, 255, 0.12);
+
+  /* Tipografías */
+  --titulo: "Archivo", "DIN Alternate", "Helvetica Neue", Arial, sans-serif;
+  --texto: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Medidas */
+  --ancho: 1320px;
+  --lado: 44px;
+}
