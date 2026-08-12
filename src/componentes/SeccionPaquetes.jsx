@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import TarjetaPaquete from "./TarjetaPaquete";
 import { paquetes, categorias } from "../datos/paquetes";
 
@@ -7,6 +7,22 @@ import { paquetes, categorias } from "../datos/paquetes";
 
 function SeccionPaquetes({ alCotizar }) {
   const [categoria, setCategoria] = useState("social");
+  const [resaltado, setResaltado] = useState(null);
+
+  // El submenú del encabezado avisa por aquí cuál paquete eligió el usuario,
+  // para cambiar a la pestaña correcta y resaltar la tarjeta un momento.
+  useEffect(() => {
+    const alElegir = (e) => {
+      const elegido = e.detail;
+      if (elegido?.categoria) setCategoria(elegido.categoria);
+      if (elegido?.id) {
+        setResaltado(elegido.id);
+        setTimeout(() => setResaltado(null), 2200);
+      }
+    };
+    window.addEventListener("paquete-elegido", alElegir);
+    return () => window.removeEventListener("paquete-elegido", alElegir);
+  }, []);
 
   const visibles = paquetes.filter((p) => p.categoria === categoria);
 
@@ -40,6 +56,7 @@ function SeccionPaquetes({ alCotizar }) {
               key={paquete.id}
               paquete={paquete}
               alCotizar={alCotizar}
+              resaltado={resaltado === paquete.id}
             />
           ))}
         </div>

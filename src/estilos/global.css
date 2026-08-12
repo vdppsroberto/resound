@@ -129,6 +129,66 @@ h1, h2, h3 {
 }
 .menu a:hover { opacity: 1; }
 
+/* ---- Submenú que se despliega al pasar el puntero ---- */
+.menu-desplegable { position: relative; }
+
+.menu-desplegable > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 22px;
+  margin-bottom: -22px;
+}
+
+.flecha { transition: transform 0.25s ease; }
+.flecha.girada { transform: rotate(180deg); }
+
+.submenu {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: -22px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 0.24s ease, transform 0.24s ease, visibility 0.24s;
+}
+.submenu.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+
+.submenu-caja {
+  display: flex;
+  gap: 34px;
+  background: rgba(16, 16, 16, 0.97);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+  padding: 24px 26px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+}
+
+.submenu-grupo { min-width: 190px; }
+.submenu-grupo .etiqueta { margin-bottom: 13px; }
+
+.submenu-grupo a {
+  display: block;
+  padding: 9px 10px;
+  margin: 0 -10px;
+  border-radius: 4px;
+  opacity: 1;
+  transition: background 0.18s ease;
+}
+.submenu-grupo a:hover { background: rgba(255, 255, 255, 0.08); }
+
+.submenu-grupo strong {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 500;
+}
+.submenu-grupo span {
+  display: block;
+  font-size: 12.5px;
+  color: var(--gris);
+}
+
 .encabezado-derecha {
   margin-left: auto;
   display: flex;
@@ -335,6 +395,17 @@ h1, h2, h3 {
   transition: transform 0.35s ease, background 0.35s ease;
 }
 .paquete:hover { transform: translateY(-6px); background: #242424; }
+
+/* Cuando el paquete se elige desde el submenú, se resalta un momento */
+.paquete.resaltado {
+  outline: 1px solid var(--plata);
+  outline-offset: -1px;
+  animation: latido 2.2s ease;
+}
+@keyframes latido {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(200, 200, 200, 0); }
+  25% { box-shadow: 0 0 0 5px rgba(200, 200, 200, 0.18); }
+}
 
 .paquete-foto {
   height: 210px;

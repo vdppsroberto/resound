@@ -1,8 +1,8 @@
 // Tarjeta de un paquete. Se programa una vez y se reutiliza para los seis.
 
-function TarjetaPaquete({ paquete, alCotizar }) {
+function TarjetaPaquete({ paquete, alCotizar, resaltado }) {
   return (
-    <article className="paquete">
+    <article className={resaltado ? "paquete resaltado" : "paquete"}>
       <div
         className="paquete-foto"
         style={{ backgroundImage: `url(${paquete.imagen})` }}
