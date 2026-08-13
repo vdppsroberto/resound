@@ -7,12 +7,14 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "panel": "node servidor/index.js",
+    "start": "node servidor/index.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "better-sqlite3": "^13.0.3",
-    "connect-sqlite3": "^0.9.18",
+    "better-sqlite3-session-store": "^0.1.0",
     "ejs": "^6.0.1",
     "express": "^5.2.1",
     "express-session": "^1.19.0",
@@ -30,5 +32,8 @@
     "pngjs": "^7.0.0",
     "puppeteer-core": "^25.6.0",
     "vite": "^8.2.0"
+  },
+  "engines": {
+    "node": "22.x"
   }
 }

@@ -22,3 +22,12 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Base de datos y sesiones del panel: no van al repositorio.
+# base.js las vuelve a crear y sembrar solas si no existen.
+servidor/resound.db
+servidor/sesiones.db
+
+# Notas de trabajo, no forman parte del sitio
+PROMPTS-IMAGENES.md
+notas-imagenes.txt

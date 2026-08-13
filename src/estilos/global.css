@@ -544,6 +544,15 @@ h1, h2, h3 {
 .caracteristica h3 { font-size: 22px; margin-bottom: 9px; }
 .caracteristica p { color: var(--gris-claro); font-size: 15px; max-width: 640px; }
 
+/* ============ TEXTO LEGAL ============ */
+.texto-legal { max-width: 760px; }
+.texto-legal p {
+  color: var(--gris-claro);
+  font-size: 15px;
+  margin-bottom: 16px;
+}
+.texto-legal p:last-child { margin-bottom: 0; }
+
 /* ============ GALERÍA ============ */
 .rejilla-galeria {
   display: grid;

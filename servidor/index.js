@@ -4,12 +4,25 @@
 
 const express = require("express");
 const session = require("express-session");
+const SQLiteStore = require("better-sqlite3-session-store")(session);
+const Database = require("better-sqlite3");
 const bcrypt = require("bcryptjs");
 const path = require("path");
 const { consultas } = require("./base");
 
+// Base aparte solo para las sesiones, para no mezclarlas con los datos
+const baseSesiones = new Database(path.join(__dirname, "sesiones.db"));
+
 const app = express();
-const PUERTO = 4000;
+
+// El hosting decide el puerto por variable de entorno. En local queda el 4000.
+const PUERTO = process.env.PORT || 4000;
+const EN_PRODUCCION = process.env.NODE_ENV === "production";
+
+// El hosting termina el HTTPS en un proxy y habla HTTP con la aplicación.
+// Sin esto, Express creería que la conexión es insegura y no mandaría la
+// cookie de sesión.
+app.set("trust proxy", 1);
 
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "vistas"));
@@ -18,13 +31,22 @@ app.use("/publico", express.static(path.join(__dirname, "publico")));
 
 app.use(
   session({
+    // Las sesiones se guardan en su propia base, no en memoria. Si el
+    // servidor se reinicia, quien estaba dentro sigue dentro.
+    store: new SQLiteStore({
+      client: baseSesiones,
+      expired: { clear: true, intervalMs: 900000 },
+    }),
     name: "resound.sid",
-    secret: "clave-de-sesion-de-resound-2026",
+    // La clave real vive en una variable de entorno del hosting, nunca en
+    // el código, porque el repositorio es público.
+    secret: process.env.SESSION_SECRET || "solo-para-desarrollo-local",
     resave: false,
     saveUninitialized: false,
     cookie: {
-      httpOnly: true,     // el JavaScript de la página no puede leer la cookie
-      sameSite: "lax",    // no se manda desde otros sitios
+      httpOnly: true,        // el JavaScript de la página no puede leer la cookie
+      secure: EN_PRODUCCION, // en HTTPS la cookie solo viaja cifrada
+      sameSite: "lax",       // no se manda desde otros sitios
       maxAge: 1000 * 60 * 30, // la sesión caduca a la media hora
     },
   })
@@ -219,6 +241,6 @@ app.use((req, res) => {
   });
 });
 
-app.listen(PUERTO, () => {
-  console.log(`Panel de RESOUND en http://localhost:${PUERTO}`);
+app.listen(PUERTO, "0.0.0.0", () => {
+  console.log(`Panel de RESOUND escuchando en el puerto ${PUERTO}`);
 });

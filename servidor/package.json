@@ -2,5 +2,20 @@
   "name": "resound-panel",
   "private": true,
   "type": "commonjs",
-  "description": "Panel de administración de RESOUND. Autenticación con roles y permisos."
+  "main": "index.js",
+  "description": "Panel de administración de RESOUND. Autenticación con roles y permisos.",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^13.0.3",
+    "better-sqlite3-session-store": "^0.1.0",
+    "ejs": "^6.0.1",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0"
+  }
 }
