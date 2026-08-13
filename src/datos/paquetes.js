@@ -1,6 +1,4 @@
-// Paquetes de RESOUND, separados en dos categorías.
-// En lugar de precio se muestra la capacidad, porque las cotizaciones
-// dependen del lugar, la distancia y la duración del evento.
+// sin precios: la cotización depende del lugar, la distancia y las horas
 
 export const categorias = [
   { id: "social", nombre: "Bodas y XV" },
@@ -59,8 +57,7 @@ export const paquetes = [
     capacidad: "500",
     unidad: "personas",
   },
-  // Los paquetes corporativos reutilizan fotos que ya existen, para no
-  // tener que generar una imagen distinta para cada uno.
+  // estos reutilizan fotos que ya hay
   {
     id: 4,
     categoria: "corporativo",

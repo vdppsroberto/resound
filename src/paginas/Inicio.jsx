@@ -38,8 +38,6 @@ const razones = [
 function Inicio() {
   const [paqueteElegido, setPaqueteElegido] = useState("");
 
-  // Cuando alguien da clic en "Cotizar este paquete", se guarda cuál eligió
-  // y la página baja sola al formulario con el dato ya puesto.
   const cotizarPaquete = (nombre) => {
     setPaqueteElegido(nombre);
     document.getElementById("cotizar")?.scrollIntoView({ behavior: "smooth" });
@@ -101,8 +99,7 @@ function Inicio() {
 
       <FormularioCotizacion paqueteElegido={paqueteElegido} />
 
-      {/* Páginas complementarias. En México el aviso de privacidad es
-          obligatorio si el formulario pide datos personales. */}
+      {/* el aviso de privacidad es obligatorio si el formulario pide datos */}
       <section className="seccion seccion-negra" id="aviso-privacidad">
         <div className="contenedor">
           <div className="cabecera-seccion">

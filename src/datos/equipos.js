@@ -1,8 +1,3 @@
-// Catálogo de equipo de RESOUND.
-// Alimenta al componente TarjetaEquipo, que se programa una sola vez
-// y se reutiliza para mostrar todos los equipos.
-// El campo imagen apunta a la carpeta public/img.
-
 export const equipos = [
   {
     id: 1,

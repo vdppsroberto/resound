@@ -2,15 +2,10 @@ import { useState, useEffect } from "react";
 import TarjetaPaquete from "./TarjetaPaquete";
 import { paquetes, categorias } from "../datos/paquetes";
 
-// Sección de paquetes con pestañas. Al cambiar de pestaña se filtran
-// los paquetes sin recargar la página.
-
 function SeccionPaquetes({ alCotizar }) {
   const [categoria, setCategoria] = useState("social");
   const [resaltado, setResaltado] = useState(null);
 
-  // El submenú del encabezado avisa por aquí cuál paquete eligió el usuario,
-  // para cambiar a la pestaña correcta y resaltar la tarjeta un momento.
   useEffect(() => {
     const alElegir = (e) => {
       const elegido = e.detail;

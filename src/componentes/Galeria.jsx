@@ -1,9 +1,6 @@
 import { useState, useEffect } from "react";
 import { galeria } from "../datos/galeria";
 
-// Galería de eventos. Al hacer clic en una foto se abre en grande
-// y se cierra con la tecla Escape, con la X o haciendo clic afuera.
-
 function Galeria() {
   const [abierta, setAbierta] = useState(null);
 

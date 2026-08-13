@@ -1,7 +1,3 @@
-// Base de datos del panel de administración de RESOUND.
-// Crea las cinco tablas que pide la práctica y las llena con los tres
-// roles, los permisos y unos usuarios de ejemplo.
-
 const Database = require("better-sqlite3");
 const bcrypt = require("bcryptjs");
 const path = require("path");
@@ -60,8 +56,6 @@ base.exec(`
   );
 `);
 
-// ---- Datos iniciales ----
-
 const hay = base.prepare("SELECT COUNT(*) AS n FROM roles").get().n;
 
 if (hay === 0) {
@@ -87,7 +81,6 @@ if (hay === 0) {
   ];
   permisos.forEach((p) => ponPermiso.run(p[0], p[1]));
 
-  // Qué permisos tiene cada rol
   const asignar = base.prepare(`
     INSERT INTO rol_permiso (rol_id, permiso_id)
     VALUES (
@@ -109,8 +102,6 @@ if (hay === 0) {
     mapa[rol].forEach((permiso) => asignar.run(rol, permiso));
   });
 
-  // Usuarios de ejemplo. La contraseña nunca se guarda tal cual:
-  // se guarda el hash que devuelve bcrypt.
   const ponUsuario = base.prepare(`
     INSERT INTO usuarios (nombre, correo, contrasena, habilitado, creado_en)
     VALUES (?, ?, ?, ?, ?)
@@ -133,7 +124,7 @@ if (hay === 0) {
     ligar.run(r.lastInsertRowid, rol);
   });
 
-  // Unas cotizaciones para que el panel no salga vacío
+  // datos de prueba para que el panel no salga vacío
   const ponCot = base.prepare(`
     INSERT INTO cotizaciones (cliente, evento, fecha, paquete, total, usuario_id)
     VALUES (?, ?, ?, ?, ?, ?)
@@ -143,14 +134,11 @@ if (hay === 0) {
   ponCot.run("Grupo Terra", "Corporativo", "2026-10-04", "Conferencia", 8700, null);
 }
 
-// ---- Consultas que usa el servidor ----
-
 const consultas = {
   porCorreo: base.prepare("SELECT * FROM usuarios WHERE correo = ?"),
 
   porId: base.prepare("SELECT * FROM usuarios WHERE id = ?"),
 
-  // Un usuario puede tener varios roles, por eso se agrupan
   rolesDe: base.prepare(`
     SELECT r.nombre
     FROM roles r
@@ -158,7 +146,6 @@ const consultas = {
     WHERE ur.usuario_id = ?
   `),
 
-  // Los permisos salen de cruzar las cinco tablas
   permisosDe: base.prepare(`
     SELECT DISTINCT p.clave
     FROM permisos p

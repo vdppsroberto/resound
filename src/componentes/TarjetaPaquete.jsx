@@ -1,5 +1,3 @@
-// Tarjeta de un paquete. Se programa una vez y se reutiliza para los seis.
-
 function TarjetaPaquete({ paquete, alCotizar, resaltado }) {
   return (
     <article className={resaltado ? "paquete resaltado" : "paquete"}>

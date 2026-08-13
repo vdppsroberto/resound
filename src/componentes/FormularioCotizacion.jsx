@@ -2,11 +2,6 @@ import { useState, useEffect } from "react";
 import { jsPDF } from "jspdf";
 import { paquetes } from "../datos/paquetes";
 
-// Formulario de cotización. Valida los datos y genera la precotización
-// en PDF con el desglose antes y después de impuestos, sin recargar
-// la página. Después el cliente cierra los detalles con un asesor.
-
-// Precios base de referencia para armar la precotización.
 const PRECIOS = {
   Esencial: 8500,
   Completo: 18000,
@@ -43,7 +38,6 @@ function FormularioCotizacion({ paqueteElegido }) {
   const [errores, setErrores] = useState({});
   const [aviso, setAviso] = useState(null);
 
-  // Si el usuario llegó desde el botón de un paquete, ya viene seleccionado
   useEffect(() => {
     if (paqueteElegido) {
       setDatos((d) => ({ ...d, paquete: paqueteElegido }));

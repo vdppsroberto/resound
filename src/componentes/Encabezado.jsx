@@ -1,13 +1,6 @@
 import { useState, useEffect } from "react";
 import { paquetes, categorias } from "../datos/paquetes";
 
-// Encabezado fijo. Empieza transparente encima de la foto y se pone
-// sólido cuando el usuario baja.
-//
-// El elemento "Paquetes" del menú despliega un submenú cuando el puntero
-// se posa encima (evento onMouseEnter) y lo esconde cuando el puntero sale
-// (onMouseLeave). Desde ahí se puede entrar directo a cualquier paquete.
-
 const enlaces = [
   { id: "catalogo", texto: "Catálogo" },
   { id: "galeria", texto: "Galería" },
@@ -39,8 +32,7 @@ function Encabezado() {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
-  // Al elegir un paquete del submenú se avisa a la sección de paquetes
-  // para que cambie a la pestaña correcta antes de bajar.
+  // avisa a la sección de paquetes cuál se eligió, antes de bajar
   const irAPaquete = (evento, paquete) => {
     evento.preventDefault();
     setDesplegado(false);
@@ -51,7 +43,6 @@ function Encabezado() {
     document.getElementById("paquetes")?.scrollIntoView({ behavior: "smooth" });
   };
 
-  // El selector de arriba a la derecha también cambia la pestaña
   const cambiarTipo = (id) => {
     setTipo(id);
     window.dispatchEvent(

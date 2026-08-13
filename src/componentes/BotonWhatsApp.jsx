@@ -1,6 +1,3 @@
-// Botón flotante de WhatsApp. Es la vía de comunicación asíncrona
-// principal con el asesor y va visible en todas las páginas.
-
 function BotonWhatsApp() {
   return (
     <a

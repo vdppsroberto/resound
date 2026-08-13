@@ -33,7 +33,6 @@ input, select, textarea { font-family: inherit; font-size: 15px; }
   padding: 0 var(--lado);
 }
 
-/* Etiqueta chica en mayúsculas, el detalle que le da el aire técnico */
 .etiqueta {
   font-size: 11px;
   letter-spacing: 0.18em;
@@ -42,7 +41,6 @@ input, select, textarea { font-family: inherit; font-size: 15px; }
   display: block;
 }
 
-/* Títulos */
 h1, h2, h3 {
   font-family: var(--titulo);
   font-weight: 600;
@@ -53,7 +51,6 @@ h1, h2, h3 {
 .titulo-grande { font-size: clamp(38px, 5.4vw, 74px); }
 .titulo-medio  { font-size: clamp(30px, 3.6vw, 50px); }
 
-/* ============ BOTONES ============ */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -90,7 +87,6 @@ h1, h2, h3 {
 }
 .enlace-flecha:hover { border-color: var(--blanco); gap: 13px; }
 
-/* ============ ENCABEZADO ============ */
 .encabezado {
   position: fixed;
   top: 0; left: 0; right: 0;
@@ -129,7 +125,6 @@ h1, h2, h3 {
 }
 .menu a:hover { opacity: 1; }
 
-/* ---- Submenú que se despliega al pasar el puntero ---- */
 .menu-desplegable { position: relative; }
 
 .menu-desplegable > a {
@@ -196,7 +191,6 @@ h1, h2, h3 {
   gap: 14px;
 }
 
-/* Selector tipo píldora */
 .pildora {
   display: flex;
   background: rgba(255, 255, 255, 0.12);
@@ -235,7 +229,6 @@ h1, h2, h3 {
 .hamburguesa.abierta span:nth-child(2) { opacity: 0; }
 .hamburguesa.abierta span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
 
-/* Panel del menú */
 .panel {
   position: fixed;
   inset: 0;
@@ -264,7 +257,6 @@ h1, h2, h3 {
 }
 .panel nav a:hover { opacity: 1; }
 
-/* ============ HERO ============ */
 .hero {
   position: relative;
   height: 100svh;
@@ -285,7 +277,6 @@ h1, h2, h3 {
   background-position: center;
 }
 
-/* Cuando exista la foto, se pinta encima del degradado */
 .hero-foto {
   position: absolute;
   inset: 0;
@@ -330,7 +321,6 @@ h1, h2, h3 {
 
 .hero-acciones { display: flex; gap: 12px; flex-wrap: wrap; }
 
-/* Flecha de bajar */
 .bajar {
   position: absolute;
   bottom: 26px; left: 50%;
@@ -344,7 +334,6 @@ h1, h2, h3 {
   50% { transform: translate(-50%, 8px); }
 }
 
-/* ============ SECCIONES ============ */
 .seccion { padding: 112px 0; }
 .seccion-negra { background: var(--negro); }
 .seccion-carbon { background: var(--carbon); }
@@ -360,7 +349,6 @@ h1, h2, h3 {
 }
 .cabecera-seccion.centrada p { margin-left: auto; margin-right: auto; }
 
-/* ============ PESTAÑAS ============ */
 .pestanas {
   display: flex;
   gap: 30px;
@@ -379,7 +367,6 @@ h1, h2, h3 {
 }
 .pestanas button.activo { color: var(--blanco); border-bottom-color: var(--blanco); }
 
-/* ============ TARJETAS DE PAQUETE ============ */
 .rejilla-paquetes {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -396,7 +383,7 @@ h1, h2, h3 {
 }
 .paquete:hover { transform: translateY(-6px); background: #242424; }
 
-/* Cuando el paquete se elige desde el submenú, se resalta un momento */
+/* la pone el submenú al elegir un paquete */
 .paquete.resaltado {
   outline: 1px solid var(--plata);
   outline-offset: -1px;
@@ -433,8 +420,7 @@ h1, h2, h3 {
 .paquete-pie { margin-top: auto; }
 .paquete .dato-grande { font-size: 40px; margin: 6px 0 22px; }
 
-/* ============ CATÁLOGO ============ */
-/* Tres columnas para que los seis equipos queden en dos filas parejas */
+/* tres columnas para dos filas parejas */
 .rejilla-equipos {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -491,7 +477,6 @@ h1, h2, h3 {
   margin-top: 14px;
 }
 
-/* ============ FRANJA A SANGRE ============ */
 .franja-imagen {
   position: relative;
   min-height: 88svh;
@@ -522,7 +507,6 @@ h1, h2, h3 {
 .franja-texto h2 { margin-bottom: 18px; }
 .franja-texto p { color: var(--plata); font-size: 16px; margin-bottom: 28px; }
 
-/* ============ LISTA DE CARACTERÍSTICAS ============ */
 .lista-caracteristicas { display: grid; gap: 0; }
 
 .caracteristica {
@@ -544,7 +528,6 @@ h1, h2, h3 {
 .caracteristica h3 { font-size: 22px; margin-bottom: 9px; }
 .caracteristica p { color: var(--gris-claro); font-size: 15px; max-width: 640px; }
 
-/* ============ TEXTO LEGAL ============ */
 .texto-legal { max-width: 760px; }
 .texto-legal p {
   color: var(--gris-claro);
@@ -553,7 +536,6 @@ h1, h2, h3 {
 }
 .texto-legal p:last-child { margin-bottom: 0; }
 
-/* ============ GALERÍA ============ */
 .rejilla-galeria {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -595,7 +577,6 @@ h1, h2, h3 {
 }
 .foto:hover .foto-titulo { opacity: 1; transform: translateY(0); }
 
-/* Visor de la galería */
 .visor {
   position: fixed;
   inset: 0;
@@ -629,7 +610,6 @@ h1, h2, h3 {
 }
 .visor-cerrar:hover { opacity: 1; }
 
-/* ============ FORMULARIO ============ */
 .caja-formulario {
   max-width: 760px;
   margin: 0 auto;
@@ -688,7 +668,6 @@ h1, h2, h3 {
 
 .nota-form { font-size: 13px; color: var(--gris); margin-top: 18px; }
 
-/* ============ CIERRE ============ */
 .cierre {
   position: relative;
   min-height: 74svh;
@@ -712,7 +691,6 @@ h1, h2, h3 {
 .cierre .contenedor { position: relative; z-index: 2; }
 .cierre p { color: var(--plata); max-width: 520px; margin: 18px auto 32px; }
 
-/* ============ PIE ============ */
 .pie { background: var(--negro); padding: 60px 0 40px; border-top: 1px solid var(--linea); }
 .pie-arriba {
   display: flex;
@@ -727,8 +705,7 @@ h1, h2, h3 {
 .pie-contacto a, .pie-contacto span { font-size: 15px; color: var(--plata); }
 .pie-contacto a:hover { color: var(--blanco); }
 
-/* Mapa de ubicación incrustado; el filtro lo pone en tonos oscuros
-   para que no desentone con el resto del sitio */
+/* el filtro oscurece el mapa para que no desentone */
 .pie-mapa iframe {
   width: 300px;
   height: 150px;
@@ -751,7 +728,6 @@ h1, h2, h3 {
 .pie-enlaces { display: flex; gap: 26px; flex-wrap: wrap; }
 .pie-enlaces a:hover { color: var(--blanco); }
 
-/* ============ WHATSAPP ============ */
 .boton-whatsapp {
   position: fixed;
   right: 22px; bottom: 22px;
@@ -768,7 +744,6 @@ h1, h2, h3 {
 }
 .boton-whatsapp:hover { transform: scale(1.08); }
 
-/* ============ RESPONSIVO ============ */
 @media (max-width: 1000px) {
   :root { --lado: 24px; }
   .menu { display: none; }

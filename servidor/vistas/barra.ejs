@@ -29,7 +29,7 @@
     <div class="yo">
       <div>
         <strong><%= usuario.nombre %></strong>
-        <span> · <%= usuario.roles.join(', ') %></span>
+        <% if (usuario.roles.length) { %><span> · <%= usuario.roles.join(', ') %></span><% } %>
       </div>
       <form method="post" action="/salir">
         <button class="btn btn-borde btn-chico" type="submit">Cerrar sesión</button>

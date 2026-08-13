@@ -1,8 +1,3 @@
-// Ficha de un equipo del catálogo.
-// Se programa una sola vez y se reutiliza para los seis equipos,
-// cambiando únicamente los datos que recibe. Al pasar el puntero
-// se descubre la ficha técnica.
-
 function TarjetaEquipo({ equipo }) {
   return (
     <article

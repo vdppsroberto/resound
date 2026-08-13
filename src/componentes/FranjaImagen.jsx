@@ -1,6 +1,3 @@
-// Franja a sangre completa con foto de fondo y texto encima.
-// Se reutiliza cada vez que se quiere separar el contenido con una imagen.
-
 function FranjaImagen({ id, imagen, etiqueta, titulo, texto, enlace }) {
   return (
     <section className="franja-imagen" id={id}>

@@ -1,7 +1,3 @@
-// Banner principal a pantalla completa.
-// La etiqueta de arriba cambia sola según la fecha del sistema, para que
-// en temporada de graduaciones no diga lo mismo que en temporada de bodas.
-
 export function obtenerTemporada() {
   const mes = new Date().getMonth() + 1;
 

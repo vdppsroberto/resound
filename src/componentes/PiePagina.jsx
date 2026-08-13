@@ -1,5 +1,3 @@
-// Pie de página. Se repite igual en todo el sitio.
-
 function PiePagina() {
   return (
     <footer className="pie" id="contacto">
