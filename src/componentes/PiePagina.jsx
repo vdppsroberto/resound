@@ -10,11 +10,11 @@ function PiePagina() {
           <div className="pie-contacto">
             <div>
               <span className="etiqueta">WhatsApp</span>
-              <a href="https://wa.me/524421234567">442 123 4567</a>
+              <a href="https://wa.me/524421163608">442 116 3608</a>
             </div>
             <div>
               <span className="etiqueta">Correo</span>
-              <a href="mailto:contacto@resound.mx">contacto@resound.mx</a>
+              <a href="mailto:vdppsroberto091116@gmail.com">vdppsroberto091116@gmail.com</a>
             </div>
             <div>
               <span className="etiqueta">Cobertura</span>

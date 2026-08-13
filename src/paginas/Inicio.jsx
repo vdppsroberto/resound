@@ -176,7 +176,7 @@ function Inicio() {
             Diciembre y los sábados de primavera se llenan con meses de
             anticipación. Si ya tienes fecha, mejor apártala.
           </p>
-          <a href="https://wa.me/524421234567" className="btn btn-blanco" target="_blank" rel="noreferrer">
+          <a href="https://wa.me/524421163608" className="btn btn-blanco" target="_blank" rel="noreferrer">
             Escribir por WhatsApp
           </a>
         </div>

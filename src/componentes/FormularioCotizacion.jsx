@@ -94,7 +94,7 @@ function FormularioCotizacion({ paqueteElegido }) {
     doc.setFont("helvetica", "normal");
     doc.setFontSize(9);
     doc.text("Renta de audio, iluminacion y video para eventos", 20, y + 6);
-    doc.text("Queretaro, Mexico  ·  442 123 4567", 20, y + 11);
+    doc.text("Queretaro, Mexico  ·  442 116 3608", 20, y + 11);
 
     doc.setFontSize(13);
     doc.setFont("helvetica", "bold");
@@ -193,7 +193,7 @@ function FormularioCotizacion({ paqueteElegido }) {
     doc.text("Anticipo del 50% no reembolsable para apartar la fecha.", 20, y);
     doc.text("El resto se liquida al llegar e instalar el equipo.", 20, y + 4.5);
     doc.text("Esta precotizacion es informativa y tiene vigencia de 15 dias.", 20, y + 9);
-    doc.text("Para cerrar detalles, escribenos por WhatsApp al 442 123 4567.", 20, y + 13.5);
+    doc.text("Para cerrar detalles, escribenos por WhatsApp al 442 116 3608.", 20, y + 13.5);
 
     doc.save(`Precotizacion RESOUND - ${datos.nombre}.pdf`);
   };
