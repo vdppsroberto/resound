@@ -30,3 +30,6 @@ servidor/sesiones.db
 # notas de trabajo
 PROMPTS-IMAGENES.md
 notas-imagenes.txt
+
+# configuracion local del editor
+.claude/
