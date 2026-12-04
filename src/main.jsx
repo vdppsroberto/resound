@@ -8,3 +8,8 @@ createRoot(document.getElementById("root")).render(
     <App />
   </StrictMode>
 );
+
+// Guarda el sitio en el navegador para que abra sin internet
+if ("serviceWorker" in navigator && import.meta.env.PROD) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js"));
+}
